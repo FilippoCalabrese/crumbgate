@@ -183,7 +183,7 @@ class Crumbgate_Log {
 		if ( in_array( $snap['hash'], $known, true ) ) {
 			return $snap['hash'];
 		}
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom table, write.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, write.
 		$wpdb->query(
 			$wpdb->prepare(
 				'INSERT IGNORE INTO %i (hash, language, created_at, content) VALUES (%s, %s, %s, %s)',
@@ -282,7 +282,7 @@ class Crumbgate_Log {
 		$months   = max( 1, (int) $settings['log']['retention'] );
 		$cutoff   = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $months . ' months' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, maintenance.
-		$n = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), $cutoff ) );
+		$n     = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), $cutoff ) );
 		$known = get_option( 'crumbgate_snapshots_known', array() );
 		$keep  = array();
 		foreach ( (array) $settings['languages'] as $l ) {
@@ -311,7 +311,7 @@ class Crumbgate_Log {
 	 */
 	public static function query( $args ) {
 		global $wpdb;
-		$args  = wp_parse_args(
+		$args   = wp_parse_args(
 			$args,
 			array(
 				'search'   => '',
@@ -323,36 +323,49 @@ class Crumbgate_Log {
 				'page'     => 1,
 			)
 		);
-		$where = array( '1=1' );
-		$vals  = array( self::table() );
-		if ( '' !== $args['search'] ) {
-			$where[] = '(consent_id LIKE %s OR ip LIKE %s)';
-			$like    = '%' . $wpdb->esc_like( $args['search'] ) . '%';
-			$vals[]  = $like;
-			$vals[]  = $like;
-		}
-		if ( in_array( $args['action'], self::$actions, true ) ) {
-			$where[] = 'action = %s';
-			$vals[]  = $args['action'];
-		}
-		if ( in_array( $args['source'], self::$sources, true ) ) {
-			$where[] = 'source = %s';
-			$vals[]  = $args['source'];
-		}
-		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $args['from'] ) ) {
-			$where[] = 'created_at >= %s';
-			$vals[]  = $args['from'] . ' 00:00:00';
-		}
-		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $args['to'] ) ) {
-			$where[] = 'created_at <= %s';
-			$vals[]  = $args['to'] . ' 23:59:59';
-		}
-		$w     = implode( ' AND ', $where );
-		$limit = max( 1, min( 5000, (int) $args['per_page'] ) );
-		$off   = ( max( 1, (int) $args['page'] ) - 1 ) * $limit;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $w only holds placeholders built above.
-		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE {$w}", $vals ) );
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE {$w} ORDER BY id DESC LIMIT %d OFFSET %d", array_merge( $vals, array( $limit, $off ) ) ), ARRAY_A );
+		$search = (string) $args['search'];
+		$like   = '%' . $wpdb->esc_like( $search ) . '%';
+		$action = in_array( $args['action'], self::$actions, true ) ? $args['action'] : '';
+		$source = in_array( $args['source'], self::$sources, true ) ? $args['source'] : '';
+		$from   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $args['from'] ) ? $args['from'] . ' 00:00:00' : '1000-01-01 00:00:00';
+		$to     = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $args['to'] ) ? $args['to'] . ' 23:59:59' : '9999-12-31 23:59:59';
+		$limit  = max( 1, min( 5000, (int) $args['per_page'] ) );
+		$off    = ( max( 1, (int) $args['page'] ) - 1 ) * $limit;
+		// One fixed statement: empty filters match everything, so nothing is ever interpolated.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table, admin screen.
+		$total = (int) $wpdb->get_var(
+			$wpdb->prepare(
+				'SELECT COUNT(*) FROM %i WHERE (%s = \'\' OR consent_id LIKE %s OR ip LIKE %s) AND (%s = \'\' OR action = %s) AND (%s = \'\' OR source = %s) AND created_at BETWEEN %s AND %s',
+				self::table(),
+				$search,
+				$like,
+				$like,
+				$action,
+				$action,
+				$source,
+				$source,
+				$from,
+				$to
+			)
+		);
+		$rows  = $wpdb->get_results(
+			$wpdb->prepare(
+				'SELECT * FROM %i WHERE (%s = \'\' OR consent_id LIKE %s OR ip LIKE %s) AND (%s = \'\' OR action = %s) AND (%s = \'\' OR source = %s) AND created_at BETWEEN %s AND %s ORDER BY id DESC LIMIT %d OFFSET %d',
+				self::table(),
+				$search,
+				$like,
+				$like,
+				$action,
+				$action,
+				$source,
+				$source,
+				$from,
+				$to,
+				$limit,
+				$off
+			),
+			ARRAY_A
+		);
 		// phpcs:enable
 		return array(
 			'rows'  => $rows ? $rows : array(),

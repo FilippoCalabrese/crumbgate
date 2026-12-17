@@ -143,7 +143,28 @@ class Crumbgate_Admin_Log {
 			<label><?php esc_html_e( 'From', 'crumbgate' ); ?> <input type="date" name="from" value="<?php echo esc_attr( $f['from'] ); ?>"></label>
 			<label><?php esc_html_e( 'To', 'crumbgate' ); ?> <input type="date" name="to" value="<?php echo esc_attr( $f['to'] ); ?>"></label>
 			<button class="button"><?php esc_html_e( 'Filter', 'crumbgate' ); ?></button>
-			<a class="button" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array_filter( array( 'action' => 'crumbgate_log_csv', 's' => $f['search'], 'act' => $f['action'], 'src' => $f['source'], 'from' => $f['from'], 'to' => $f['to'] ) ), admin_url( 'admin-post.php' ) ), 'crumbgate_log_csv' ) ); ?>"><?php esc_html_e( 'Export CSV', 'crumbgate' ); ?></a>
+			<a class="button" href="
+			<?php
+			echo esc_url(
+				wp_nonce_url(
+					add_query_arg(
+						array_filter(
+							array(
+								'action' => 'crumbgate_log_csv',
+								's'      => $f['search'],
+								'act'    => $f['action'],
+								'src'    => $f['source'],
+								'from'   => $f['from'],
+								'to'     => $f['to'],
+							)
+						),
+						admin_url( 'admin-post.php' )
+					),
+					'crumbgate_log_csv'
+				)
+			);
+			?>
+									"><?php esc_html_e( 'Export CSV', 'crumbgate' ); ?></a>
 		</form>
 		<?php
 		/* translators: %s: number of records. */
@@ -226,19 +247,19 @@ class Crumbgate_Admin_Log {
 			$svcs[] = $k . ': ' . ( $v ? __( 'allowed', 'crumbgate' ) : __( 'denied', 'crumbgate' ) );
 		}
 		$rows = array(
-			__( 'Consent ID', 'crumbgate' )            => '<code>' . esc_html( $r['consent_id'] ) . '</code>',
-			__( 'Date and time (UTC)', 'crumbgate' )   => esc_html( $r['created_at'] ),
-			__( 'Choice', 'crumbgate' )                => esc_html( isset( $l[ $r['action'] ] ) ? $l[ $r['action'] ] : $r['action'] ),
-			__( 'Categories allowed', 'crumbgate' )    => esc_html( implode( ', ', isset( $ch['categories'] ) ? (array) $ch['categories'] : array() ) ),
-			__( 'Per-service choices', 'crumbgate' )   => esc_html( $svcs ? implode( ', ', $svcs ) : '—' ),
-			__( 'Source', 'crumbgate' )                => esc_html( isset( $l[ $r['source'] ] ) ? $l[ $r['source'] ] : $r['source'] ),
-			__( 'Policy version', 'crumbgate' )        => esc_html( $r['policy_version'] ),
-			__( 'Configuration hash', 'crumbgate' )    => '<code>' . esc_html( $r['config_hash'] ) . '</code>',
-			__( 'Language', 'crumbgate' )              => esc_html( $r['language'] ),
-			__( 'Page', 'crumbgate' )                  => esc_html( $r['page_url'] ),
+			__( 'Consent ID', 'crumbgate' )             => '<code>' . esc_html( $r['consent_id'] ) . '</code>',
+			__( 'Date and time (UTC)', 'crumbgate' )    => esc_html( $r['created_at'] ),
+			__( 'Choice', 'crumbgate' )                 => esc_html( isset( $l[ $r['action'] ] ) ? $l[ $r['action'] ] : $r['action'] ),
+			__( 'Categories allowed', 'crumbgate' )     => esc_html( implode( ', ', isset( $ch['categories'] ) ? (array) $ch['categories'] : array() ) ),
+			__( 'Per-service choices', 'crumbgate' )    => esc_html( $svcs ? implode( ', ', $svcs ) : '—' ),
+			__( 'Source', 'crumbgate' )                 => esc_html( isset( $l[ $r['source'] ] ) ? $l[ $r['source'] ] : $r['source'] ),
+			__( 'Policy version', 'crumbgate' )         => esc_html( $r['policy_version'] ),
+			__( 'Configuration hash', 'crumbgate' )     => '<code>' . esc_html( $r['config_hash'] ) . '</code>',
+			__( 'Language', 'crumbgate' )               => esc_html( $r['language'] ),
+			__( 'Page', 'crumbgate' )                   => esc_html( $r['page_url'] ),
 			__( 'IP address (as stored)', 'crumbgate' ) => '<code>' . esc_html( $r['ip'] ) . '</code>',
-			__( 'User agent', 'crumbgate' )            => esc_html( $r['user_agent'] ),
-			__( 'WordPress user', 'crumbgate' )        => $r['user_id'] ? esc_html( (string) get_the_author_meta( 'user_login', (int) $r['user_id'] ) ) : '—',
+			__( 'User agent', 'crumbgate' )             => esc_html( $r['user_agent'] ),
+			__( 'WordPress user', 'crumbgate' )         => $r['user_id'] ? esc_html( (string) get_the_author_meta( 'user_login', (int) $r['user_id'] ) ) : '—',
 		);
 		echo '<div class="cga-box"><h2>' . esc_html__( 'Consent record', 'crumbgate' ) . ' #' . (int) $r['id'] . '</h2><table class="cga-kv">';
 		foreach ( $rows as $k => $v ) {
@@ -292,7 +313,15 @@ class Crumbgate_Admin_Log {
 		fputcsv( $out, array( 'id', 'consent_id', 'created_at_utc', 'action', 'source', 'categories', 'services', 'policy_version', 'config_hash', 'texts_hash', 'language', 'page_url', 'ip', 'user_agent', 'user_id' ), ',', '"', '\\' );
 		$page = 1;
 		do {
-			$res = Crumbgate_Log::query( array_merge( $f, array( 'per_page' => 1000, 'page' => $page ) ) );
+			$res = Crumbgate_Log::query(
+				array_merge(
+					$f,
+					array(
+						'per_page' => 1000,
+						'page'     => $page,
+					)
+				)
+			);
 			foreach ( $res['rows'] as $r ) {
 				$ch = json_decode( $r['choices'], true );
 				$sv = array();
@@ -311,7 +340,8 @@ class Crumbgate_Admin_Log {
 				fputcsv( $out, $row, ',', '"', '\\' );
 			}
 			++$page;
-		} while ( count( $res['rows'] ) === 1000 );
+			$n = count( $res['rows'] );
+		} while ( 1000 === $n );
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- streaming output.
 		exit;
 	}

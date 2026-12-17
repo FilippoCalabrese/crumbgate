@@ -34,13 +34,15 @@ class Crumbgate_Services {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function library() {
-		$y  = __( '1 year', 'crumbgate' );
-		$y2 = __( '2 years', 'crumbgate' );
-		$m3 = __( '3 months', 'crumbgate' );
-		$m6 = __( '6 months', 'crumbgate' );
-		$d1 = __( '1 day', 'crumbgate' );
-		$s  = __( 'Session', 'crumbgate' );
-		$mn = __( '1 minute', 'crumbgate' );
+		$y    = __( '1 year', 'crumbgate' );
+		$y2   = __( '2 years', 'crumbgate' );
+		$m3   = __( '3 months', 'crumbgate' );
+		$m6   = __( '6 months', 'crumbgate' );
+		$d1   = __( '1 day', 'crumbgate' );
+		$s    = __( 'Session', 'crumbgate' );
+		$d30  = __( '30 days', 'crumbgate' );
+		$m13  = __( '13 months', 'crumbgate' );
+		$mi30 = __( '30 minutes', 'crumbgate' );
 
 		$lib = array(
 			'wordpress'   => array(
@@ -129,7 +131,7 @@ class Crumbgate_Services {
 					array( 'li_sugr', $m3, __( 'Browser identifier.', 'crumbgate' ) ),
 					array( 'bcookie', $y, __( 'Browser identifier (linkedin.com).', 'crumbgate' ) ),
 					array( 'lidc', $d1, __( 'Routing (linkedin.com).', 'crumbgate' ) ),
-					array( 'UserMatchHistory', '30 days', __( 'Ad syncing (linkedin.com).', 'crumbgate' ) ),
+					array( 'UserMatchHistory', $d30, __( 'Ad syncing (linkedin.com).', 'crumbgate' ) ),
 				),
 			),
 			'tiktok'      => array(
@@ -142,7 +144,7 @@ class Crumbgate_Services {
 				'inline'   => array( 'ttq.load', 'analytics.tiktok.com' ),
 				'embed'    => array(),
 				'cookies'  => array(
-					array( '_ttp', '13 months', __( 'Identifies browsers for ad measurement.', 'crumbgate' ) ),
+					array( '_ttp', $m13, __( 'Identifies browsers for ad measurement.', 'crumbgate' ) ),
 				),
 			),
 			'hotjar'      => array(
@@ -156,7 +158,7 @@ class Crumbgate_Services {
 				'embed'    => array(),
 				'cookies'  => array(
 					array( '_hjSessionUser_*', $y, __( 'Unique visitor identifier.', 'crumbgate' ) ),
-					array( '_hjSession_*', '30 minutes', __( 'Current session data.', 'crumbgate' ) ),
+					array( '_hjSession_*', $mi30, __( 'Current session data.', 'crumbgate' ) ),
 				),
 			),
 			'clarity'     => array(
@@ -184,8 +186,8 @@ class Crumbgate_Services {
 				'inline'   => array( '_paq.push', 'var _paq' ),
 				'embed'    => array(),
 				'cookies'  => array(
-					array( '_pk_id.*', '13 months', __( 'Visitor identifier.', 'crumbgate' ) ),
-					array( '_pk_ses.*', '30 minutes', __( 'Session.', 'crumbgate' ) ),
+					array( '_pk_id.*', $m13, __( 'Visitor identifier.', 'crumbgate' ) ),
+					array( '_pk_ses.*', $mi30, __( 'Session.', 'crumbgate' ) ),
 				),
 			),
 			'plausible'   => array(
@@ -246,7 +248,7 @@ class Crumbgate_Services {
 				'category' => 'preferences',
 				'purpose'  => __( 'Protects forms from spam. Forms using it may not work until it is allowed.', 'crumbgate' ),
 				'privacy'  => 'https://policies.google.com/privacy',
-				'src'      => array( 'google.com/recaptcha', 'gstatic.com/recaptcha', 'recaptcha.net/recaptcha' ),
+				'src'      => array( 'google.com/recaptcha', 'recaptcha/releases/', 'recaptcha.net/recaptcha' ),
 				'inline'   => array(),
 				'embed'    => array( 'google.com/recaptcha' ),
 				'cookies'  => array(
@@ -317,8 +319,8 @@ class Crumbgate_Services {
 			if ( empty( $svc['id'] ) ) {
 				continue;
 			}
-			$svc['custom']        = true;
-			$out[ $svc['id'] ]    = self::normalize( $svc );
+			$svc['custom']     = true;
+			$out[ $svc['id'] ] = self::normalize( $svc );
 		}
 		return $out;
 	}

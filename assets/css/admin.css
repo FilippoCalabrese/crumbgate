@@ -50,6 +50,7 @@
 
 /* radio cards */
 .cga-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.cga-cards--layout { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .cga-cards--plain, .cga-cards--font { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .cga-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1.5px solid var(--cga-line); border-radius: 12px; cursor: pointer; background: #fff; transition: border-color .15s, box-shadow .15s; }
 .cga-card:hover { border-color: #b8bfcc; }
@@ -94,6 +95,7 @@
 .cga-color__row { display: flex; align-items: center; gap: 8px; }
 .cga-color input[type=color] { width: 42px; height: 38px; padding: 2px; border: 1px solid #d0d5dd; border-radius: 9px; background: #fff; cursor: pointer; flex: none; }
 .cga-hex { width: 100%; font-family: ui-monospace, Menlo, monospace; border-radius: 8px !important; }
+.cga-contrast + .cga-label, .cga-colors + .cga-contrast + .cga-label { margin-top: 18px; }
 .cga-contrast { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .cga-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #ecfdf3; color: var(--cga-ok); }
 .cga-chip.is-low { background: #fffaeb; color: var(--cga-warn); }
@@ -184,7 +186,8 @@ details.cga-details > summary { cursor: pointer; padding: 10px 14px; font-weight
 .cga-tablewrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--cga-line); }
 .cga-table { border: 0 !important; }
 .cga-table td, .cga-table th { vertical-align: middle; font-size: 13px; }
-.cga-table code { font-size: 11.5px; background: transparent; padding: 0; }
+.cga-table code { font-size: 11.5px; background: transparent; padding: 0; white-space: nowrap; }
+.cga-table td:first-child { white-space: nowrap; }
 .cga-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #eef0ff; color: #3730a3; white-space: nowrap; }
 .cga-badge--reject_all { background: #f2f4f7; color: #344054; }
 .cga-badge--custom { background: #e6fbf8; color: #0b6b60; }
@@ -199,6 +202,7 @@ details.cga-details > summary { cursor: pointer; padding: 10px 14px; font-weight
 	.cga-preview { position: relative; top: 0; order: -1; }
 }
 @media (max-width: 900px) {
+	.cga-cards--layout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.cga-presets { grid-template-columns: repeat(2, 1fr); }
 	.cga-grid2, .cga-grid3, .cga-colors { grid-template-columns: 1fr; }
 	.cga-stats { grid-template-columns: repeat(2, 1fr); }

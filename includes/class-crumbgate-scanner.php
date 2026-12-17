@@ -65,11 +65,11 @@ class Crumbgate_Scanner {
 		if ( 200 !== $code ) {
 			$parts = wp_parse_url( $url );
 			if ( ! empty( $parts['host'] ) ) {
-				$local                              = 'http://127.0.0.1' . ( isset( $parts['path'] ) ? $parts['path'] : '/' ) . ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' );
-				$args['headers']['Host']            = $parts['host'];
+				$local                                = 'http://127.0.0.1' . ( isset( $parts['path'] ) ? $parts['path'] : '/' ) . ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' );
+				$args['headers']['Host']              = $parts['host'];
 				$args['headers']['X-Forwarded-Proto'] = isset( $parts['scheme'] ) ? $parts['scheme'] : 'https';
-				$args['redirection']                = 0;
-				$alt                                = wp_remote_get( $local, $args );
+				$args['redirection']                  = 0;
+				$alt                                  = wp_remote_get( $local, $args );
 				if ( ! is_wp_error( $alt ) && 200 === (int) wp_remote_retrieve_response_code( $alt ) ) {
 					return $alt;
 				}

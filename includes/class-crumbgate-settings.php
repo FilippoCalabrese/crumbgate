@@ -78,7 +78,7 @@ class Crumbgate_Settings {
 	 * @return array
 	 */
 	public static function defaults() {
-		$lang = self::site_lang();
+		$lang  = self::site_lang();
 		$langs = array_values( array_unique( array( $lang, 'en' ) ) );
 		$texts = array_fill_keys( $langs, array() );
 		return array(
@@ -178,38 +178,38 @@ class Crumbgate_Settings {
 	 */
 	public static function text_fields() {
 		return array(
-			'title'               => 'line',
-			'message'             => 'html',
-			'accept'              => 'line',
-			'reject'              => 'line',
-			'customize'           => 'line',
-			'save'                => 'line',
-			'close'               => 'line',
-			'prefs_title'         => 'line',
-			'prefs_intro'         => 'html',
-			'always_on'           => 'line',
-			'services'            => 'line',
-			'cookies'             => 'line',
-			'cookie_policy'       => 'line',
-			'privacy_policy'      => 'line',
-			'placeholder_title'   => 'line',
-			'placeholder_text'    => 'html',
-			'placeholder_button'  => 'line',
-			'floating'            => 'line',
-			'footer_link'         => 'line',
-			'consent_id'          => 'line',
-			'cat_necessary'       => 'line',
-			'cat_necessary_desc'  => 'html',
-			'cat_preferences'     => 'line',
+			'title'                => 'line',
+			'message'              => 'html',
+			'accept'               => 'line',
+			'reject'               => 'line',
+			'customize'            => 'line',
+			'save'                 => 'line',
+			'close'                => 'line',
+			'prefs_title'          => 'line',
+			'prefs_intro'          => 'html',
+			'always_on'            => 'line',
+			'services'             => 'line',
+			'cookies'              => 'line',
+			'cookie_policy'        => 'line',
+			'privacy_policy'       => 'line',
+			'placeholder_title'    => 'line',
+			'placeholder_text'     => 'html',
+			'placeholder_button'   => 'line',
+			'floating'             => 'line',
+			'footer_link'          => 'line',
+			'consent_id'           => 'line',
+			'cat_necessary'        => 'line',
+			'cat_necessary_desc'   => 'html',
+			'cat_preferences'      => 'line',
 			'cat_preferences_desc' => 'html',
-			'cat_statistics'      => 'line',
-			'cat_statistics_desc' => 'html',
-			'cat_marketing'       => 'line',
-			'cat_marketing_desc'  => 'html',
-			'table_name'          => 'line',
-			'table_provider'      => 'line',
-			'table_purpose'       => 'line',
-			'table_duration'      => 'line',
+			'cat_statistics'       => 'line',
+			'cat_statistics_desc'  => 'html',
+			'cat_marketing'        => 'line',
+			'cat_marketing_desc'   => 'html',
+			'table_name'           => 'line',
+			'table_provider'       => 'line',
+			'table_purpose'        => 'line',
+			'table_duration'       => 'line',
 		);
 	}
 
@@ -228,7 +228,7 @@ class Crumbgate_Settings {
 		if ( 'it' === $lang ) {
 			$memo[ $lang ] = array(
 				'title'                => 'Rispettiamo la tua privacy',
-				'message'              => 'Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso, cookie e strumenti di terze parti per preferenze, statistiche e marketing. Puoi accettarli tutti, rifiutarli o scegliere quali abilitare: chiudendo il banner con la X continui senza cookie non necessari. Puoi cambiare idea in ogni momento dal link «Preferenze cookie». Maggiori informazioni nella {cookie_policy}.',
+				'message'              => 'Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso, cookie e strumenti di terze parti per preferenze, statistiche e marketing. Puoi accettare, rifiutare o scegliere cosa abilitare; chiudendo con la X continui senza cookie non necessari. Puoi cambiare idea quando vuoi da «Preferenze cookie». Dettagli nella {cookie_policy}.',
 				'accept'               => 'Accetta tutto',
 				'reject'               => 'Rifiuta tutto',
 				'customize'            => 'Personalizza',
@@ -269,7 +269,7 @@ class Crumbgate_Settings {
 		}
 		$texts = array(
 			'title'                => __( 'We respect your privacy', 'crumbgate' ),
-			'message'              => __( 'We use technical cookies that the site needs to work and, only with your consent, cookies and third-party tools for preferences, statistics and marketing. You can accept them all, reject them or choose which ones to enable: closing this banner with the X means you continue without non-essential cookies. You can change your mind at any time from the “Cookie preferences” link. More details in our {cookie_policy}.', 'crumbgate' ),
+			'message'              => __( 'We use technical cookies that the site needs to work and, only with your consent, cookies and third-party tools for preferences, statistics and marketing. You can accept, reject or choose what to enable; closing with the X means you continue without non-essential cookies. You can change your mind at any time from “Cookie preferences”. Details in our {cookie_policy}.', 'crumbgate' ),
 			'accept'               => __( 'Accept all', 'crumbgate' ),
 			'reject'               => __( 'Reject all', 'crumbgate' ),
 			'customize'            => __( 'Customise', 'crumbgate' ),
@@ -481,7 +481,7 @@ class Crumbgate_Settings {
 		$out['footer_selector']     = isset( $in['footer_selector'] ) ? substr( preg_replace( '/[^A-Za-z0-9_\-\.#\s>:\[\]="\'()*,]/', '', (string) $in['footer_selector'] ), 0, 200 ) : '';
 
 		foreach ( array( 'primary', 'background', 'text' ) as $c ) {
-			$v                    = isset( $in['colors'][ $c ] ) ? sanitize_hex_color( (string) $in['colors'][ $c ] ) : '';
+			$v                   = isset( $in['colors'][ $c ] ) ? sanitize_hex_color( (string) $in['colors'][ $c ] ) : '';
 			$out['colors'][ $c ] = $v ? strtolower( $v ) : $d['colors'][ $c ];
 		}
 

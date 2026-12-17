@@ -76,6 +76,9 @@
 			} );
 		} );
 		openTab( location.hash.slice( 1 ) || 'look' );
+		window.addEventListener( 'hashchange', function () {
+			openTab( location.hash.slice( 1 ) );
+		} );
 	}
 
 	/* ---------- conditional fields ---------- */

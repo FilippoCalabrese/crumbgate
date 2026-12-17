@@ -26,7 +26,7 @@ function crumbgate_get_consent() {
 		return null;
 	}
 	$s = Crumbgate_Settings::get();
-	if ( (string) $raw['v'] !== $s['policy_version'] || (string) $raw['h'] !== Crumbgate_Settings::config_hash( $s ) ) {
+	if ( $s['policy_version'] !== (string) $raw['v'] || Crumbgate_Settings::config_hash( $s ) !== (string) $raw['h'] ) {
 		return null;
 	}
 	if ( time() - (int) $raw['t'] > (int) $s['renew_months'] * 2629746 ) {

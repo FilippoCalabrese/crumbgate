@@ -145,7 +145,7 @@ class Crumbgate_Frontend {
 	}
 
 	/**
-	 * @font-face for a self-hosted font uploaded to the media library (must live in the document scope).
+	 * The @font-face rule for a self-hosted font uploaded to the media library (must live in the document scope).
 	 *
 	 * @param array $s Settings.
 	 * @return string
@@ -248,7 +248,7 @@ class Crumbgate_Frontend {
 				'services' => array(),
 			);
 		}
-		$self = array(
+		$self                            = array(
 			'id'       => 'crumbgate',
 			'name'     => __( 'Cookie consent', 'crumbgate' ),
 			'provider' => __( 'This website', 'crumbgate' ),

@@ -47,7 +47,7 @@ class Crumbgate_Admin {
 	}
 
 	/**
-	 * fileinfo reports woff2 inconsistently across servers: trust the extension for admins.
+	 * The fileinfo extension reports woff2 inconsistently across servers: trust the extension for admins.
 	 *
 	 * @param array  $data     Data.
 	 * @param string $file     Path.
@@ -118,13 +118,13 @@ class Crumbgate_Admin {
 			'crumbgate-admin',
 			'crumbgateAdmin',
 			array(
-				'ajax'      => admin_url( 'admin-ajax.php' ),
-				'nonce'     => wp_create_nonce( 'crumbgate_admin' ),
-				'frame'     => add_query_arg( 'crumbgate_frame', '1', home_url( '/' ) ),
-				'presets'   => Crumbgate_Settings::presets(),
-				'defaults'  => $defaults,
-				'textKeys'  => array_keys( Crumbgate_Settings::text_fields() ),
-				'i18n'      => array(
+				'ajax'     => admin_url( 'admin-ajax.php' ),
+				'nonce'    => wp_create_nonce( 'crumbgate_admin' ),
+				'frame'    => add_query_arg( 'crumbgate_frame', '1', home_url( '/' ) ),
+				'presets'  => Crumbgate_Settings::presets(),
+				'defaults' => $defaults,
+				'textKeys' => array_keys( Crumbgate_Settings::text_fields() ),
+				'i18n'     => array(
 					'chooseLogo'   => __( 'Choose a logo', 'crumbgate' ),
 					'chooseFont'   => __( 'Choose a .woff2 font file', 'crumbgate' ),
 					'use'          => __( 'Use this file', 'crumbgate' ),
@@ -188,8 +188,10 @@ class Crumbgate_Admin {
 		$clean = Crumbgate_Settings::sanitize( $new );
 		Crumbgate_Settings::save( $clean );
 
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$tab  = isset( $_POST['crumbgate_tab'] ) ? sanitize_key( wp_unslash( $_POST['crumbgate_tab'] ) ) : '';
 		$step = isset( $_POST['crumbgate_step'] ) ? absint( $_POST['crumbgate_step'] ) : 0;
+		// phpcs:enable
 		if ( $step ) {
 			$url = $step > 3
 				? admin_url( 'admin.php?page=' . self::SLUG . '&done=1' )
@@ -225,6 +227,7 @@ class Crumbgate_Admin {
 	public static function handle_import() {
 		self::guard( 'crumbgate_import' );
 		$ok = false;
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in guard().
 		if ( ! empty( $_FILES['crumbgate_file']['tmp_name'] ) && is_uploaded_file( $_FILES['crumbgate_file']['tmp_name'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- temp path from PHP.
 			$size = isset( $_FILES['crumbgate_file']['size'] ) ? (int) $_FILES['crumbgate_file']['size'] : 0;
 			if ( $size > 0 && $size < 512000 ) {
@@ -235,6 +238,7 @@ class Crumbgate_Admin {
 				}
 			}
 		}
+		// phpcs:enable
 		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG . ( $ok ? '&imported=1' : '&import_error=1' ) . '#tools' ) );
 		exit;
 	}
@@ -263,7 +267,7 @@ class Crumbgate_Admin {
 		$form = isset( $raw['_form'] ) ? sanitize_key( $raw['_form'] ) : 'full';
 		unset( $raw['_form'] );
 		$s    = Crumbgate_Settings::sanitize( 'full' === $form ? $raw : Crumbgate_Settings::merge( Crumbgate_Settings::get(), $raw ) );
-		$lang = isset( $_POST['lang'] ) ? sanitize_key( wp_unslash( $_POST['lang'] ) ) : '';
+		$lang = isset( $_POST['lang'] ) ? sanitize_key( wp_unslash( $_POST['lang'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- check_ajax_referer() above.
 		if ( ! in_array( $lang, $s['languages'], true ) ) {
 			$lang = Crumbgate_Settings::current_lang( $s );
 		}
@@ -351,10 +355,10 @@ class Crumbgate_Admin {
 	 * @param string $path    Path.
 	 * @param string $value   Current.
 	 * @param array  $options value => label.
-	 * @param string $class   Extra class.
+	 * @param string $extra   Extra class.
 	 */
-	private static function cards( $path, $value, $options, $class = '' ) {
-		echo '<div class="cga-cards ' . esc_attr( $class ) . '" role="radiogroup">';
+	private static function cards( $path, $value, $options, $extra = '' ) {
+		echo '<div class="cga-cards ' . esc_attr( $extra ) . '" role="radiogroup">';
 		foreach ( $options as $v => $label ) {
 			$id = 'cg-' . str_replace( '.', '-', $path ) . '-' . $v;
 			echo '<label class="cga-card" for="' . esc_attr( $id ) . '"><input type="radio" id="' . esc_attr( $id ) . '" name="' . esc_attr( self::n( $path ) ) . '" value="' . esc_attr( $v ) . '" ' . checked( $value, $v, false ) . '>';
@@ -485,8 +489,8 @@ class Crumbgate_Admin {
 	 * Main settings page.
 	 */
 	private static function settings_page() {
-		$s     = Crumbgate_Settings::get();
-		$tabs  = array(
+		$s      = Crumbgate_Settings::get();
+		$tabs   = array(
 			'look'     => __( 'Look & feel', 'crumbgate' ),
 			'content'  => __( 'Content', 'crumbgate' ),
 			'services' => __( 'Services & categories', 'crumbgate' ),
@@ -542,7 +546,7 @@ class Crumbgate_Admin {
 							<?php submit_button( __( 'Save changes', 'crumbgate' ), 'primary large', 'submit', false ); ?>
 						</div>
 					</form>
-					<?php self::tab_tools( $s ); ?>
+					<?php self::tab_tools(); ?>
 				</div>
 				<aside class="cga-preview" aria-label="<?php esc_attr_e( 'Live preview', 'crumbgate' ); ?>">
 					<div class="cga-preview__bar">
@@ -755,13 +759,14 @@ class Crumbgate_Admin {
 			'privacy' => __( 'Privacy policy page', 'crumbgate' ),
 		) as $w => $label ) {
 			echo '<div class="cga-field"><label for="cg-' . esc_attr( $w ) . '-page">' . esc_html( $label ) . '</label>';
-			wp_dropdown_pages(
+			echo wp_dropdown_pages( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup escaped by core.
 				array(
 					'name'              => esc_attr( self::n( $w . '_page' ) ),
 					'id'                => 'cg-' . esc_attr( $w ) . '-page',
 					'selected'          => (int) $s[ $w . '_page' ],
 					'show_option_none'  => esc_html__( '— Choose a page —', 'crumbgate' ),
 					'option_none_value' => '0',
+					'echo'              => 0,
 				)
 			);
 			echo '<input type="url" class="cga-mt" name="' . esc_attr( self::n( $w . '_url' ) ) . '" value="' . esc_attr( $s[ $w . '_url' ] ) . '" placeholder="' . esc_attr__( '…or an external URL', 'crumbgate' ) . '" aria-label="' . esc_attr( $label ) . ' URL"></div>';
@@ -804,7 +809,9 @@ class Crumbgate_Admin {
 			'cookies'              => __( '“Cookies” heading', 'crumbgate' ),
 			'cookie_policy'        => __( 'Cookie policy link text', 'crumbgate' ),
 			'privacy_policy'       => __( 'Privacy policy link text', 'crumbgate' ),
+			/* translators: %s is a literal placeholder the user types, replaced by the service name. Keep it as is. */
 			'placeholder_title'    => __( 'Blocked embed: title (%s = service)', 'crumbgate' ),
+			/* translators: %s is a literal placeholder the user types, replaced by the service name. Keep it as is. */
 			'placeholder_text'     => __( 'Blocked embed: text (%s = service)', 'crumbgate' ),
 			'placeholder_button'   => __( 'Blocked embed: button', 'crumbgate' ),
 			'floating'             => __( 'Floating button label', 'crumbgate' ),
@@ -1136,10 +1143,8 @@ class Crumbgate_Admin {
 
 	/**
 	 * Tools tab (outside the main form).
-	 *
-	 * @param array $s Settings.
 	 */
-	private static function tab_tools( $s ) {
+	private static function tab_tools() {
 		self::panel_open( 'tools' );
 		$last = get_option( Crumbgate_Scanner::OPTION );
 		self::box( __( 'Scan my site', 'crumbgate' ), __( 'Reads your home page and latest pages and posts from the server and lists the services that need consent. It only suggests: you decide what to switch on.', 'crumbgate' ) );
@@ -1246,13 +1251,14 @@ class Crumbgate_Admin {
 								'privacy' => __( 'Privacy policy page', 'crumbgate' ),
 							) as $w => $label ) {
 								echo '<div class="cga-field"><label for="cg-' . esc_attr( $w ) . '-page">' . esc_html( $label ) . '</label>';
-								wp_dropdown_pages(
+								echo wp_dropdown_pages( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup escaped by core.
 									array(
-										'name'              => esc_attr( self::n( $w . '_page' ) ),
-										'id'                => 'cg-' . esc_attr( $w ) . '-page',
-										'selected'          => (int) $s[ $w . '_page' ],
-										'show_option_none'  => esc_html__( '— Choose a page —', 'crumbgate' ),
+										'name'             => esc_attr( self::n( $w . '_page' ) ),
+										'id'               => 'cg-' . esc_attr( $w ) . '-page',
+										'selected'         => (int) $s[ $w . '_page' ],
+										'show_option_none' => esc_html__( '— Choose a page —', 'crumbgate' ),
 										'option_none_value' => '0',
+										'echo'             => 0,
 									)
 								);
 								echo '</div>';

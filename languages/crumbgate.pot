@@ -1,0 +1,1810 @@
+# Copyright (C) 2026 Filippo Calabrese
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-17T17:19:06+00:00\n"
+"Project-Id-Version: Crumbgate 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/FilippoCalabrese/crumbgate/issues\n"
+"X-Domain: crumbgate\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: crumbgate.php:3
+msgid "Crumbgate – Cookie Consent & Prior Blocking"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: crumbgate.php:4
+msgid "https://github.com/FilippoCalabrese/crumbgate"
+msgstr ""
+
+#. Description of the plugin
+#: crumbgate.php:5
+msgid "GDPR / ePrivacy cookie consent with real prior blocking of scripts, iframes and pixels, a consent log that proves every choice, Google Consent Mode v2 and a fully customisable, accessible banner. No external requests, no phone-home."
+msgstr ""
+
+#. Author of the plugin
+#: crumbgate.php:9
+msgid "Filippo Calabrese"
+msgstr ""
+
+#. Author URI of the plugin
+#: crumbgate.php:10
+msgid "https://filippocalabrese.com"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:30
+#: includes/class-crumbgate-admin-log.php:80
+#: includes/class-crumbgate-admin.php:494
+msgid "Consent log"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:59
+msgid "Accepted all"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:60
+msgid "Rejected all"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:61
+msgid "Custom choice"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:62
+msgid "Withdrawn"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:63
+#: includes/class-crumbgate-admin.php:551
+#: includes/class-crumbgate-admin.php:855
+#: includes/class-crumbgate-admin.php:862
+#: includes/class-crumbgate-admin.php:1302
+msgid "Banner"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:64
+#: includes/class-crumbgate-admin.php:856
+msgid "Preferences panel"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:65
+msgid "Embed placeholder"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:66
+msgid "JavaScript API"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:80
+msgid "Every choice, with the proof needed under art. 7(1) GDPR."
+msgstr ""
+
+#. translators: %d: number of records.
+#: includes/class-crumbgate-admin-log.php:84
+#, php-format
+msgid "%d record deleted."
+msgid_plural "%d records deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-crumbgate-admin-log.php:109
+msgid "Choices, last 30 days"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:129
+msgid "Search consent ID or IP"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:130
+msgid "Consent ID or IP…"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:131
+#: includes/class-crumbgate-privacy.php:89
+msgid "Action"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:132
+msgid "All actions"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:137
+#: includes/class-crumbgate-admin-log.php:152
+#: includes/class-crumbgate-admin-log.php:234
+msgid "Source"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:138
+msgid "All sources"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:143
+msgid "From"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:144
+msgid "To"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:145
+msgid "Filter"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:146
+msgid "Export CSV"
+msgstr ""
+
+#. translators: %s: number of records.
+#: includes/class-crumbgate-admin-log.php:150
+#, php-format
+msgid "%s record"
+msgid_plural "%s records"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-crumbgate-admin-log.php:152
+#: includes/class-crumbgate-privacy.php:85
+msgid "Date (UTC)"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:152
+#: includes/class-crumbgate-admin-log.php:201
+#: includes/class-crumbgate-admin-log.php:229
+#: includes/class-crumbgate-privacy.php:81
+msgid "Consent ID"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:152
+#: includes/class-crumbgate-admin-log.php:231
+msgid "Choice"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:152
+#: includes/class-crumbgate-admin.php:857
+msgid "Categories"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:152
+msgid "Policy"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:152
+msgid "IP"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:152
+msgid "Browser"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:157
+msgid "No records yet. They appear here as soon as visitors make a choice."
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:196
+msgid "Privacy request for a consent ID"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:197
+msgid "Visitors find their consent ID in the preferences panel. Registered users are also covered by Tools → Export / Erase Personal Data."
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:203
+msgid "Export (JSON)"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:204
+msgid "Delete every record of this consent ID? This cannot be undone."
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:204
+msgid "Delete"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:217
+msgid "Back to the log"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:219
+msgid "Record not found."
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:226
+msgid "allowed"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:226
+msgid "denied"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:230
+msgid "Date and time (UTC)"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:232
+msgid "Categories allowed"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:233
+msgid "Per-service choices"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:235
+#: includes/class-crumbgate-admin.php:770
+#: includes/class-crumbgate-privacy.php:97
+msgid "Policy version"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:236
+msgid "Configuration hash"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:237
+#: includes/class-crumbgate-admin.php:786
+msgid "Language"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:238
+#: includes/class-crumbgate-privacy.php:101
+msgid "Page"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:239
+#: includes/class-crumbgate-privacy.php:105
+msgid "IP address (as stored)"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:240
+#: includes/class-crumbgate-admin.php:1108
+#: includes/class-crumbgate-privacy.php:109
+msgid "User agent"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:241
+msgid "WordPress user"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:243
+msgid "Consent record"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:250
+msgid "What the visitor was shown"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:252
+msgid "No snapshot for this record."
+msgstr ""
+
+#. translators: 1: date, 2: hash.
+#: includes/class-crumbgate-admin-log.php:256
+#, php-format
+msgid "Snapshot saved on %1$s UTC (fingerprint %2$s)."
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:259
+msgid "Cookie policy:"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:260
+msgid "Services listed:"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:266
+msgid "Full snapshot (JSON)"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:270
+msgid "History of this consent ID"
+msgstr ""
+
+#: includes/class-crumbgate-admin-log.php:330
+msgid "Invalid consent ID."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:72
+#: includes/class-crumbgate-admin.php:82
+msgid "Settings"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:81
+#: includes/class-crumbgate-admin.php:504
+msgid "Crumbgate"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:82
+msgid "Cookie banner settings"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:128
+msgid "Choose a logo"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:129
+msgid "Choose a .woff2 font file"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:130
+msgid "Use this file"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:131
+msgid "Contrast OK"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:132
+msgid "Low contrast"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:133
+msgid "Scanning your public pages…"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:134
+msgid "The scan failed. Please try again."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:135
+msgid "Known services found"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:136
+msgid "Other third-party hosts (add them as custom services if they set cookies or track visitors)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:137
+msgid "Cookies set by the server"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:138
+msgid "Nothing that needs consent was found. You can keep the banner off (automatic mode) or show it anyway."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:139
+msgid "Enable"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:140
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:141
+msgid "pages"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:142
+msgid "Reset every setting to the defaults? The consent log is kept."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:143
+msgid "You have unsaved changes."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:144
+msgid "Two-letter language code to add (e.g. de, fr, es):"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:145
+#: includes/class-crumbgate-admin.php:434
+msgid "Remove"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:160
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:433
+msgid "Choose logo"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:433
+msgid "Upload / choose .woff2"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:464
+msgid "Settings saved. Visitors with an older choice keep it unless you changed services, categories or the policy version."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:465
+msgid "All set! Your banner is live. Fine-tune anything below, the preview updates as you type."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:466
+msgid "Settings imported."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:467
+msgid "That file is not a valid Crumbgate export."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:468
+msgid "Settings reset to the defaults."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:477
+msgid "Accessibility:"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:480
+msgid "Choose your cookie policy page (Content tab): the banner must link to it."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:490
+msgid "Look & feel"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:491
+msgid "Content"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:492
+msgid "Services & categories"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:493
+msgid "Blocking & integrations"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:495
+msgid "Tools"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:505
+msgid "Cookie consent with real prior blocking and proof of consent."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:512
+msgid "Banner active"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:513
+msgid "Banner on stand-by: no service needs consent yet"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:520
+msgid "Settings sections"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:541
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:542
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:547
+#: includes/class-crumbgate-admin.php:549
+#: includes/class-crumbgate-admin.php:1299
+#: includes/class-crumbgate-admin.php:1300
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:550
+#: includes/class-crumbgate-admin.php:1301
+msgid "View"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:552
+#: includes/class-crumbgate-admin.php:1303
+#: includes/class-crumbgate-settings.php:295
+msgid "Preferences"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:554
+#: includes/class-crumbgate-admin.php:1305
+msgid "Device"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:555
+#: includes/class-crumbgate-admin.php:1306
+msgid "Desktop"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:556
+#: includes/class-crumbgate-admin.php:1307
+msgid "Mobile"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:560
+#: includes/class-crumbgate-admin.php:1310
+msgid "Banner preview on your home page"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:564
+msgid "The preview uses your unsaved settings on your real home page. Nothing is stored and no consent is recorded."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:565
+msgid "Open the saved banner on the site"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:603
+msgid "Start from a style"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:603
+msgid "One click sets layout, colours, corners and shadow. You can change everything afterwards."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:614
+#: includes/class-crumbgate-admin.php:1229
+msgid "Position"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:619
+#: includes/class-crumbgate-admin.php:1234
+msgid "Box, bottom left"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:620
+#: includes/class-crumbgate-admin.php:1235
+msgid "Box, bottom right"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:621
+#: includes/class-crumbgate-admin.php:1236
+msgid "Bar, bottom"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:622
+#: includes/class-crumbgate-admin.php:1237
+msgid "Bar, top"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:623
+#: includes/class-crumbgate-admin.php:1238
+msgid "Centre window"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:628
+msgid "Animation"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:633
+msgid "Slide in"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:634
+msgid "Fade in"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:635
+#: includes/class-crumbgate-admin.php:702
+msgid "None"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:639
+msgid "Visitors who prefer reduced motion never see animations."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:641
+msgid "Dim the page behind the banner"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:641
+msgid "Always on for the centre window. The page stays usable once a choice is made: no cookie wall."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:644
+msgid "Brand"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:645
+msgid "Logo"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:648
+msgid "Logo height"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:651
+msgid "Primary (buttons, switches, links)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:652
+#: includes/class-crumbgate-admin.php:1221
+msgid "Background"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:653
+#: includes/class-crumbgate-admin.php:1222
+msgid "Text"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:655
+msgid "Button style"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:660
+msgid "Solid"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:661
+msgid "Outline"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:662
+#: includes/class-crumbgate-admin.php:703
+msgid "Soft"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:666
+msgid "“Accept all” and “Reject all” always look the same: European regulators require equal prominence."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:668
+msgid "Typography"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:674
+msgid "Same as my theme"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:675
+msgid "System font"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:676
+msgid "A font my theme loads"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:677
+msgid "Upload a font"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:682
+msgid "Font family name"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:686
+msgid "Self-hosted .woff2 file from your media library. No Google Fonts or other remote requests."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:687
+msgid "Heading font family (optional)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:688
+msgid "Same as text"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:689
+msgid "Text size"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:692
+msgid "Shape"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:694
+msgid "Corner radius"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:696
+msgid "Button radius (40 = pill)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:697
+msgid "Shadow"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:704
+msgid "Strong"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:710
+msgid "Reopening the preferences"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:710
+msgid "Visitors must be able to change their mind at any time. Use at least one of these, or put the <code>[crumbgate_preferences]</code> shortcode in your footer."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:711
+msgid "Floating button"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:711
+msgid "A small round button in a bottom corner, shown after the first choice."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:712
+msgid "Corner"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:717
+msgid "Bottom left"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:718
+msgid "Bottom right"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:723
+msgid "Add a “Cookie preferences” link to an element of my theme"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:723
+msgid "No theme editing needed: give the CSS selector of your footer menu (e.g. <code>.footer-menu</code>). Lists get a new list item."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:724
+msgid "CSS selector"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:739
+msgid "When to show the banner"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:744
+msgid "Automatic: only when something needs consent"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:745
+#: includes/class-crumbgate-admin.php:1269
+msgid "Always"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:749
+msgid "Automatic is what the law asks for: a site that only uses technical cookies needs no banner. Crumbgate also switches it on by itself on pages where it blocked something."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:751
+#: includes/class-crumbgate-admin.php:1185
+msgid "Policies"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:751
+msgid "The banner links to your cookie policy; the preferences panel links to both."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:754
+#: includes/class-crumbgate-admin.php:1247
+msgid "Cookie policy page"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:755
+#: includes/class-crumbgate-admin.php:1248
+msgid "Privacy policy page"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:763
+#: includes/class-crumbgate-admin.php:1256
+msgid "— Choose a page —"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:767
+msgid "…or an external URL"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:771
+msgid "New version"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:772
+msgid "Changing it asks every visitor again. Do it when your cookie policy changes substantially. Adding services or categories does it automatically."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:773
+msgid "Ask again after"
+msgstr ""
+
+#. translators: %d: number of months.
+#: includes/class-crumbgate-admin.php:777
+#: includes/class-crumbgate-admin.php:1089
+#: includes/class-crumbgate-admin.php:1093
+#: includes/class-crumbgate-frontend.php:261
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-crumbgate-admin.php:780
+msgid "The Italian DPA considers 6 months appropriate; the consent cookie lasts as long."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:781
+msgid "Show the visitor their consent ID in the preferences panel"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:781
+msgid "Lets visitors quote it in privacy requests; you can then find, export or delete their records."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:784
+msgid "Texts"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:784
+msgid "Empty fields use the default text, written to meet the Italian DPA and EDPB guidelines. Use {cookie_policy} and {privacy_policy} to insert links. Allowed formatting: links, bold, italic."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:790
+msgid "+ Add language"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:791
+msgid "The banner speaks the language of the page (works with WPML and Polylang); the first language is the fallback."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:793
+msgid "Banner title"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:794
+msgid "Banner message"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:795
+msgid "Accept button"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:796
+msgid "Reject button"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:797
+msgid "Customise link"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:798
+msgid "Save choices button"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:799
+msgid "Close (X) label for screen readers"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:800
+msgid "Preferences title"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:801
+msgid "Preferences introduction"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:802
+msgid "“Always on” badge"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:803
+msgid "“Services” heading"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:804
+msgid "“Cookies” heading"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:805
+msgid "Cookie policy link text"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:806
+msgid "Privacy policy link text"
+msgstr ""
+
+#. translators: %s is a literal placeholder the user types, replaced by the service name. Keep it as is.
+#: includes/class-crumbgate-admin.php:808
+#, php-format
+msgid "Blocked embed: title (%s = service)"
+msgstr ""
+
+#. translators: %s is a literal placeholder the user types, replaced by the service name. Keep it as is.
+#: includes/class-crumbgate-admin.php:810
+#, php-format
+msgid "Blocked embed: text (%s = service)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:811
+msgid "Blocked embed: button"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:812
+msgid "Floating button label"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:813
+msgid "Preferences link text"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:814
+msgid "Consent ID label"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:815
+msgid "Necessary: name"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:816
+msgid "Necessary: description"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:817
+msgid "Preferences: name"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:818
+msgid "Preferences: description"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:819
+msgid "Statistics: name"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:820
+msgid "Statistics: description"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:821
+msgid "Marketing: name"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:822
+msgid "Marketing: description"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:823
+msgid "Cookie table: name column"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:824
+msgid "Cookie table: provider column"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:825
+msgid "Cookie table: purpose column"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:826
+msgid "Cookie table: duration column"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:858
+msgid "Embeds, links, table"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:878
+msgid "Remove this language"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:912
+msgid "Services you use"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:912
+msgid "Switch on what your site really loads: it appears in the preferences panel and in the cookie table, and its scripts are blocked until consent. Not sure? Run the scanner in Tools."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:925
+msgid "No consent needed"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:927
+#: includes/class-crumbgate-admin.php:988
+msgid "Category"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:934
+msgid "Your own services"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:934
+msgid "For anything not in the list. Patterns are parts of the script or iframe address (e.g. <code>widget.example.com</code>) or of inline code: matching elements are blocked until consent."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:941
+msgid "+ Add a service"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:943
+msgid "Extra categories"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:943
+msgid "The four standard categories cover most sites. Add one only if you really need it."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:950
+msgid "+ Add a category"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:983
+msgid "New service"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:986
+#: includes/class-crumbgate-admin.php:1028
+#: includes/class-crumbgate-settings.php:301
+msgid "Name"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:987
+#: includes/class-crumbgate-settings.php:302
+msgid "Provider"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:993
+msgid "Privacy policy URL"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:995
+#: includes/class-crumbgate-settings.php:303
+msgid "Purpose"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:997
+msgid "Script address patterns (one per line)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:998
+msgid "Inline code patterns"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:999
+msgid "Iframe address patterns"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1001
+msgid "Cookies: name | duration | purpose (one per line)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1002
+msgid "Remove service"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1022
+msgid "New category"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1023
+msgid "ID (letters, numbers, dashes)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1029
+msgid "Description"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1031
+msgid "Remove category"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1041
+msgid "Prior blocking"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1041
+msgid "Crumbgate rewrites the page before it leaves the server: matching scripts become inert (<code>type=\"text/plain\"</code>), iframes become placeholders, pixels lose their address. Nothing runs before consent. The rewritten page is the same for everyone, so page caches keep working."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1042
+msgid "Also block known trackers I have not switched on"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1042
+msgid "Recommended. Catches Google Analytics, Meta Pixel and the others in the library even if a theme or plugin adds them without telling you."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1043
+msgid "Replace YouTube, Vimeo, Maps and similar embeds with a placeholder"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1043
+msgid "Visitors can load a single embed with one click; that choice is remembered and logged."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1046
+msgid "Google Consent Mode v2"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1047
+msgid "Send Consent Mode signals"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1047
+msgid "Sets every storage type to “denied” before any Google tag and updates it on each choice (analytics_storage, ad_storage, ad_user_data, ad_personalization, functionality_storage, personalization_storage; security_storage always granted)."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1048
+msgid "Mode"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1053
+msgid "Basic: Google tags blocked until consent (safest)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1054
+msgid "Advanced: Google tags load and send cookieless pings"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1058
+msgid "Advanced mode lets Google model conversions, but data still reaches Google before consent: check it with your privacy advisor."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1059
+msgid "Redact ads data when ad storage is denied"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1060
+msgid "URL passthrough"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1060
+msgid "Passes click identifiers in links when cookies are denied."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1063
+msgid "Other plugins"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1064
+msgid "Share choices through the WP Consent API"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1064
+msgid "Plugins that support it (WooCommerce, Site Kit, Burst…) read the visitor’s choice automatically."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1067
+msgid "For developers"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1068
+msgid "Block your own code by hand with a category (and optionally a service):"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1070
+msgid "JavaScript:"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1070
+msgid "Opt an element out of blocking with"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1083
+msgid "Proof of consent"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1083
+msgid "Art. 7(1) GDPR: you must be able to demonstrate that a visitor consented. Every choice is stored with a random consent ID (also kept in the visitor’s cookie), date and time (UTC), choices per category and service, policy and configuration version, the exact text shown, page, IP address and user agent as configured below."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1084
+msgid "Keep a consent log"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1085
+msgid "Keep records for"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1096
+msgid "Older records are deleted every day."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1097
+msgid "IP address"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1102
+msgid "Anonymised (last part removed) — recommended"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1103
+msgid "Keyed hash (can be matched, not read)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1104
+#: includes/class-crumbgate-admin.php:1115
+msgid "Do not store"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1113
+msgid "Full string"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1114
+msgid "Reduced (browser, version, system, device)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1119
+msgid "Site behind a proxy or CDN?"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1124
+msgid "No — use the connection address"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1131
+msgid "Only pick a header your proxy sets: otherwise visitors could fake it."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1132
+msgid "Open the consent log"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1134
+msgid "Uninstall"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1135
+msgid "Delete settings and the consent log when the plugin is deleted"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1135
+msgid "Off by default: the log is legal evidence, do not lose it by accident."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1147
+#: includes/class-crumbgate-admin.php:1278
+msgid "Scan my site"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1147
+msgid "Reads your home page and latest pages and posts from the server and lists the services that need consent. It only suggests: you decide what to switch on."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1148
+msgid "Scan now"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-crumbgate-admin.php:1151
+#, php-format
+msgid "Last scan: %s UTC"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1155
+msgid "Shortcodes and blocks"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1156
+msgid "cookie table generated from your services (also as the “Cookie table” block)."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1157
+msgid "link that reopens the preferences (also as a block). Optional: text=\"…\"."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1158
+msgid "shows visitors their consent ID."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1160
+msgid "Backup and move"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1163
+msgid "Export settings (JSON)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1166
+msgid "Settings file"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1166
+msgid "Import"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1168
+msgid "Start over"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1169
+msgid "Run the setup wizard again"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1172
+msgid "Reset all settings to defaults"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1184
+msgid "Look"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1186
+#: includes/class-crumbgate-settings.php:281
+msgid "Services"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1191
+msgid "Set up your cookie banner"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1191
+msgid "Three steps, about two minutes. Everything can be changed later."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1192
+msgid "Skip the wizard"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1209
+msgid "Pick a style"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1216
+msgid "Make it yours"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1217
+msgid "Logo (optional)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1220
+msgid "Brand colour"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1244
+msgid "Where are your policies?"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1244
+msgid "The banner must link to your cookie policy. Don’t have one yet? Create a page now and add the [crumbgate_cookie_table] shortcode: the table fills itself."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1263
+msgid "When should the banner appear?"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1268
+msgid "Only when something needs consent (recommended)"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1274
+msgid "Show a small floating button to reopen the preferences"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1277
+msgid "What does your site load?"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1277
+msgid "Scan your pages, then switch on what you really use. Scripts of services you switch on are blocked until the visitor agrees."
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1293
+msgid "Back"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1295
+msgid "Finish and go live"
+msgstr ""
+
+#: includes/class-crumbgate-admin.php:1295
+msgid "Continue"
+msgstr ""
+
+#: includes/class-crumbgate-frontend.php:253
+msgid "Cookie consent"
+msgstr ""
+
+#: includes/class-crumbgate-frontend.php:254
+#: includes/class-crumbgate-services.php:50
+msgid "This website"
+msgstr ""
+
+#: includes/class-crumbgate-frontend.php:255
+msgid "Remembers your cookie choices."
+msgstr ""
+
+#: includes/class-crumbgate-frontend.php:262
+msgid "Stores a random consent ID, your choices per category and service, the date and the policy version."
+msgstr ""
+
+#: includes/class-crumbgate-privacy.php:35
+#: includes/class-crumbgate-privacy.php:49
+msgid "Cookie consent log (Crumbgate)"
+msgstr ""
+
+#: includes/class-crumbgate-privacy.php:77
+msgid "Cookie consents"
+msgstr ""
+
+#: includes/class-crumbgate-privacy.php:93
+msgid "Choices"
+msgstr ""
+
+#. translators: 1: renewal months, 2: log retention months.
+#: includes/class-crumbgate-privacy.php:158
+#, php-format
+msgid "When you make a choice in our cookie banner we store a technical cookie (crumbgate_consent) with a random consent ID, your choices per category and service, the date and the version of our cookie policy. It lasts %1$d months, after which we ask again. To be able to prove your consent (art. 7(1) GDPR) we also keep a record of each choice with the consent ID, the choices, date and time, the policy version, the text you were shown, the page, your IP address in anonymised form and your browser user agent. The legal basis is our legal obligation to demonstrate consent (art. 6(1)(c) GDPR). Records are deleted after %2$d months."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:37
+msgid "1 year"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:38
+msgid "2 years"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:39
+msgid "3 months"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:40
+msgid "6 months"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:41
+msgid "1 day"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:42
+msgid "Session"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:43
+msgid "30 days"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:44
+msgid "13 months"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:45
+msgid "30 minutes"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:52
+msgid "Technical cookies set by WordPress for logged-in users, comment authors and the login test."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:58
+msgid "Keeps registered users logged in."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:59
+msgid "Secures the login session."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:60
+msgid "Checks that the browser accepts cookies at login."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:61
+msgid "Stores dashboard preferences of logged-in users."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:62
+msgid "Remembers name and email of comment authors, only if they ask for it."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:69
+msgid "Measures visits and how pages are used."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:76
+msgid "Distinguishes visitors."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:77
+msgid "Keeps the session state."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:84
+msgid "Loads other tags. The tags it fires must be declared as their own services."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:96
+msgid "Measures conversions from ads and builds remarketing audiences."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:103
+msgid "Stores ad click information for conversions."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:104
+msgid "Ad personalisation (doubleclick.net)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:111
+msgid "Measures ad conversions and builds audiences on Facebook and Instagram."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:117
+msgid "Identifies browsers for ad delivery and measurement."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:118
+msgid "Ad delivery and measurement (facebook.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:125
+msgid "Measures conversions from LinkedIn campaigns and enables retargeting."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:131
+msgid "Browser identifier."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:132
+msgid "Browser identifier (linkedin.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:133
+msgid "Routing (linkedin.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:134
+msgid "Ad syncing (linkedin.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:141
+msgid "Measures conversions from TikTok ads and builds audiences."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:147
+msgid "Identifies browsers for ad measurement."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:154
+#: includes/class-crumbgate-services.php:168
+msgid "Heatmaps and session recordings of how the site is used."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:160
+msgid "Unique visitor identifier."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:161
+msgid "Current session data."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:174
+#: includes/class-crumbgate-services.php:189
+msgid "Visitor identifier."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:175
+msgid "Links page views into a session."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:176
+msgid "Microsoft user identifier (clarity.ms)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:181
+msgid "This website (self-hosted)"
+msgstr ""
+
+#: includes/class-crumbgate-services.php:183
+msgid "Measures visits. Can be exempt from consent only when configured cookieless, anonymised and not shared: in that case mark it exempt."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:190
+msgid "Session."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:198
+msgid "Cookieless, aggregated statistics with no personal data: exempt from consent."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:209
+msgid "Embedded videos. YouTube may set cookies and track viewing."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:215
+msgid "Estimates bandwidth and tracks viewing (youtube.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:216
+msgid "Counts video views (youtube.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:223
+msgid "Embedded videos."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:229
+msgid "Video analytics (vimeo.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:236
+msgid "Embedded maps. Google may set cookies and see your IP address."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:242
+msgid "Stores preferences (google.com)."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:249
+msgid "Protects forms from spam. Forms using it may not work until it is allowed."
+msgstr ""
+
+#: includes/class-crumbgate-services.php:255
+msgid "Risk analysis."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:271
+msgid "We respect your privacy"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:272
+msgid "We use technical cookies that the site needs to work and, only with your consent, cookies and third-party tools for preferences, statistics and marketing. You can accept, reject or choose what to enable; closing with the X means you continue without non-essential cookies. You can change your mind at any time from “Cookie preferences”. Details in our {cookie_policy}."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:273
+msgid "Accept all"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:274
+msgid "Reject all"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:275
+msgid "Customise"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:276
+msgid "Save my choices"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:277
+msgid "Close and continue without accepting"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:278
+#: includes/class-crumbgate-settings.php:290
+#: includes/class-crumbgate-settings.php:291
+#: assets/js/blocks.js:24
+msgid "Cookie preferences"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:279
+msgid "Choose which cookie categories and services to enable. Necessary cookies are always on because the site needs them. Every other category stays off until you switch it on. Details in our {cookie_policy} and {privacy_policy}."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:280
+msgid "Always on"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:282
+msgid "Cookies"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:283
+msgid "cookie policy"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:284
+msgid "privacy policy"
+msgstr ""
+
+#. translators: %s: service name, e.g. YouTube.
+#: includes/class-crumbgate-settings.php:286
+#, php-format
+msgid "Content from %s"
+msgstr ""
+
+#. translators: %s: service name, e.g. YouTube.
+#: includes/class-crumbgate-settings.php:288
+#, php-format
+msgid "This content is provided by %s, which may use cookies and see that you visited this page. We only load it if you want."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:289
+msgid "Load content"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:292
+msgid "Your consent ID"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:293
+msgid "Necessary"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:294
+msgid "Required for the site to work and to remember your cookie choices. They do not need consent."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:296
+msgid "Remember your settings and enable features and embedded content such as maps and anti-spam checks."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:297
+msgid "Statistics"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:298
+msgid "Help us understand how the site is used by measuring visits and interactions."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:299
+msgid "Marketing"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:300
+msgid "Used by us and by third parties to measure campaigns and show you ads based on your interests, also on other sites."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:304
+msgid "Duration"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:358
+msgid "Aurora — light and friendly"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:372
+msgid "Midnight — dark and elegant"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:386
+msgid "Paper — warm editorial bar"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:400
+msgid "Mono — sharp, high contrast"
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:811
+msgid "Text and background colours do not have enough contrast (WCAG AA needs 4.5:1)."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:814
+msgid "Button labels will be hard to read on the primary colour."
+msgstr ""
+
+#: includes/class-crumbgate-settings.php:817
+msgid "The primary colour is too close to the background: outline and soft buttons will be hard to see."
+msgstr ""
+
+#: assets/js/blocks.js:28
+msgid "Link text"
+msgstr ""
+
+#: blocks/cookie-table/block.json
+msgctxt "block title"
+msgid "Cookie table"
+msgstr ""
+
+#: blocks/cookie-table/block.json
+msgctxt "block description"
+msgid "Table of the cookies and services configured in Crumbgate, grouped by category. Updates itself."
+msgstr ""
+
+#: blocks/cookie-table/block.json
+#: blocks/preferences-link/block.json
+msgctxt "block keyword"
+msgid "cookie"
+msgstr ""
+
+#: blocks/cookie-table/block.json
+msgctxt "block keyword"
+msgid "gdpr"
+msgstr ""
+
+#: blocks/cookie-table/block.json
+#: blocks/preferences-link/block.json
+msgctxt "block keyword"
+msgid "consent"
+msgstr ""
+
+#: blocks/cookie-table/block.json
+msgctxt "block keyword"
+msgid "privacy"
+msgstr ""
+
+#: blocks/preferences-link/block.json
+msgctxt "block title"
+msgid "Cookie preferences link"
+msgstr ""
+
+#: blocks/preferences-link/block.json
+msgctxt "block description"
+msgid "A link that reopens the cookie preferences panel."
+msgstr ""
+
+#: blocks/preferences-link/block.json
+msgctxt "block keyword"
+msgid "preferences"
+msgstr ""
