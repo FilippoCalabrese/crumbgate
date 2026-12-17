@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "crumbgate/preferences-link",
+	"title": "Cookie preferences link",
+	"category": "widgets",
+	"icon": "admin-generic",
+	"description": "A link that reopens the cookie preferences panel.",
+	"keywords": [ "cookie", "consent", "preferences" ],
+	"textdomain": "crumbgate",
+	"attributes": {
+		"text": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "crumbgate-blocks"
+}

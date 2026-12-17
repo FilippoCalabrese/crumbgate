@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "crumbgate/cookie-table",
+	"title": "Cookie table",
+	"category": "widgets",
+	"icon": "editor-table",
+	"description": "Table of the cookies and services configured in Crumbgate, grouped by category. Updates itself.",
+	"keywords": [ "cookie", "gdpr", "consent", "privacy" ],
+	"textdomain": "crumbgate",
+	"supports": { "html": false },
+	"editorScript": "crumbgate-blocks"
+}

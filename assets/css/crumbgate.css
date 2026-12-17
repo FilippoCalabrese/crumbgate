@@ -1,0 +1,31 @@
+/* Crumbgate – page-level styles: blocked-embed placeholders and the automatic cookie table. */
+#crumbgate-root { position: relative; z-index: 2147483000; }
+
+.crumbgate-embed {
+	position: relative; display: grid; place-items: center;
+	width: 100%; max-width: 100%; min-height: 220px; margin: 0 0 1.5em;
+	border-radius: 14px; overflow: hidden;
+	background:
+		radial-gradient(120% 90% at 0% 0%, rgba(255,255,255,.08), transparent 60%),
+		linear-gradient(135deg, #1f2430, #11151c);
+	color: #f2f4f7;
+}
+.crumbgate-embed__ph { max-width: 460px; padding: 24px; text-align: center; font-size: 15px; line-height: 1.5; }
+.crumbgate-embed__title { margin: 0 0 6px; font-weight: 650; font-size: 1.05em; color: #fff; }
+.crumbgate-embed__text { margin: 0 0 16px; color: #c9ced8; font-size: .92em; }
+.crumbgate-embed__text a { color: #fff; text-decoration: underline; }
+.crumbgate-embed__btn {
+	display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px;
+	border: 0; border-radius: 999px; background: #fff; color: #11151c;
+	font: inherit; font-weight: 600; cursor: pointer;
+}
+.crumbgate-embed__btn:hover { background: #e9ecf1; }
+.crumbgate-embed__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.crumbgate-table__wrap { overflow-x: auto; margin: 0 0 1.75em; }
+.crumbgate-table table { width: 100%; border-collapse: collapse; font-size: .92em; }
+.crumbgate-table th, .crumbgate-table td { text-align: left; vertical-align: top; padding: .6em .8em .6em 0; border-bottom: 1px solid rgba(127,127,127,.25); }
+.crumbgate-table th { font-weight: 600; }
+.crumbgate-table code { word-break: break-all; }
+.crumbgate-table small { opacity: .75; }
+.crumbgate-consent-id { user-select: all; }
