@@ -290,7 +290,7 @@
 			if ( cats.indexOf( c.id ) > -1 ) {
 				c.services.forEach( function ( s ) {
 					( s.cookies || [] ).forEach( function ( k ) {
-						names.push( k[ 0 ] );
+						names.push( k.n );
 					} );
 				} );
 			}
@@ -531,7 +531,7 @@
 		return el( 'table', { class: 'cg-cookies' }, [
 			el( 'thead', {}, [ el( 'tr', {}, [ el( 'th', { scope: 'col', text: T.table_name } ), el( 'th', { scope: 'col', text: T.table_duration } ), el( 'th', { scope: 'col', text: T.table_purpose } ) ] ) ] ),
 			el( 'tbody', {}, s.cookies.map( function ( k ) {
-				return el( 'tr', {}, [ el( 'td', {}, [ el( 'code', { text: k[ 0 ] } ) ] ), el( 'td', { text: k[ 1 ] } ), el( 'td', { text: k[ 2 ] } ) ] );
+				return el( 'tr', {}, [ el( 'td', {}, [ el( 'code', { text: k.n } ) ] ), el( 'td', { text: k.d } ), el( 'td', { text: k.p } ) ] );
 			} ) ),
 		] );
 	}

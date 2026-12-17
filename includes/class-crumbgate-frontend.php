@@ -256,10 +256,10 @@ class Crumbgate_Frontend {
 			'privacy'  => '',
 			'cookies'  => array(
 				array(
-					self::COOKIE,
+					'n' => self::COOKIE,
 					/* translators: %d: number of months. */
-					sprintf( _n( '%d month', '%d months', (int) $s['renew_months'], 'crumbgate' ), (int) $s['renew_months'] ),
-					__( 'Stores a random consent ID, your choices per category and service, the date and the policy version.', 'crumbgate' ),
+					'd' => sprintf( _n( '%d month', '%d months', (int) $s['renew_months'], 'crumbgate' ), (int) $s['renew_months'] ),
+					'p' => __( 'Stores a random consent ID, your choices per category and service, the date and the policy version.', 'crumbgate' ),
 				),
 			),
 		);
@@ -275,10 +275,29 @@ class Crumbgate_Frontend {
 				'provider' => $svc['provider'],
 				'purpose'  => $svc['purpose'],
 				'privacy'  => $svc['privacy'],
-				'cookies'  => array_values( (array) $svc['cookies'] ),
+				'cookies'  => self::cookie_objects( $svc['cookies'] ),
 			);
 		}
 		return array_values( $cats );
+	}
+
+	/**
+	 * Cookies as { n: name, d: duration, p: purpose } objects (no nested arrays in the page JSON).
+	 *
+	 * @param array $cookies List of [name, duration, purpose].
+	 * @return array
+	 */
+	private static function cookie_objects( $cookies ) {
+		$out = array();
+		foreach ( (array) $cookies as $c ) {
+			$c     = array_values( (array) $c );
+			$out[] = array(
+				'n' => isset( $c[0] ) ? (string) $c[0] : '',
+				'd' => isset( $c[1] ) ? (string) $c[1] : '',
+				'p' => isset( $c[2] ) ? (string) $c[2] : '',
+			);
+		}
+		return $out;
 	}
 
 	/**

@@ -95,15 +95,51 @@ class Crumbgate_Shortcodes {
 					continue;
 				}
 				foreach ( $svc['cookies'] as $i => $ck ) {
-					$out .= '<tr><td><code>' . esc_html( $ck[0] ) . '</code>' . ( 0 === $i ? '<br><small>' . esc_html( $svc['name'] ) . '</small>' : '' ) . '</td>';
+					$out .= '<tr><td><code>' . esc_html( $ck['n'] ) . '</code>' . ( 0 === $i ? '<br><small>' . esc_html( $svc['name'] ) . '</small>' : '' ) . '</td>';
 					$out .= '<td>' . $provider . '</td>';
-					$out .= '<td>' . esc_html( '' !== $ck[2] ? $ck[2] : $svc['purpose'] ) . '</td>';
-					$out .= '<td>' . esc_html( $ck[1] ) . '</td></tr>';
+					$out .= '<td>' . esc_html( '' !== $ck['p'] ? $ck['p'] : $svc['purpose'] ) . '</td>';
+					$out .= '<td>' . esc_html( $ck['d'] ) . '</td></tr>';
 				}
 			}
 			$out .= '</tbody></table></div>';
 		}
 		return $out . '</div>';
+	}
+
+	/**
+	 * Render Crumbgate shortcodes left in the final page HTML. Some themes and builders print page
+	 * content without running shortcodes: this keeps the cookie table and the preferences link working
+	 * there too. Only our own shortcodes are touched, never inside script, style, textarea, pre or code.
+	 *
+	 * @param string $html Page HTML.
+	 * @return string
+	 */
+	public static function render_leftovers( $html ) {
+		$parts = preg_split( '#(<(script|style|textarea|pre|code)\b.*?</\2>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( ! is_array( $parts ) ) {
+			return $html;
+		}
+		$out  = '';
+		$skip = false;
+		foreach ( $parts as $i => $part ) {
+			if ( $skip ) {
+				$skip = false; // Tag name captured by the inner group.
+				continue;
+			}
+			if ( preg_match( '#^<(script|style|textarea|pre|code)\b#i', $part ) ) {
+				$out .= $part;
+				$skip = true;
+				continue;
+			}
+			$out .= preg_replace_callback(
+				'#\[(crumbgate_(?:cookie_table|preferences|consent_id))((?:\s+[a-z_]+=(?:"[^"\]]*"|\'[^\'\]]*\'|[^\s\]]+))*)\s*/?\]#',
+				function ( $m ) {
+					return do_shortcode( '[' . $m[1] . $m[2] . ']' );
+				},
+				$part
+			);
+		}
+		return $out;
 	}
 
 	/**

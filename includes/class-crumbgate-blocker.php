@@ -146,6 +146,9 @@ class Crumbgate_Blocker {
 				return $html;
 			}
 		}
+		if ( false !== strpos( $html, '[crumbgate_' ) ) {
+			$html = Crumbgate_Shortcodes::render_leftovers( $html );
+		}
 		return self::rewrite_html( $html );
 	}
 

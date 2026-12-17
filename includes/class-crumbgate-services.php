@@ -34,15 +34,16 @@ class Crumbgate_Services {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function library() {
-		$y    = __( '1 year', 'crumbgate' );
-		$y2   = __( '2 years', 'crumbgate' );
-		$m3   = __( '3 months', 'crumbgate' );
-		$m6   = __( '6 months', 'crumbgate' );
-		$d1   = __( '1 day', 'crumbgate' );
-		$s    = __( 'Session', 'crumbgate' );
-		$d30  = __( '30 days', 'crumbgate' );
-		$m13  = __( '13 months', 'crumbgate' );
-		$mi30 = __( '30 minutes', 'crumbgate' );
+		$y     = __( '1 year', 'crumbgate' );
+		$y2    = __( '2 years', 'crumbgate' );
+		$m3    = __( '3 months', 'crumbgate' );
+		$m6    = __( '6 months', 'crumbgate' );
+		$d1    = __( '1 day', 'crumbgate' );
+		$s     = __( 'Session', 'crumbgate' );
+		$d30   = __( '30 days', 'crumbgate' );
+		$m13   = __( '13 months', 'crumbgate' );
+		$mi30  = __( '30 minutes', 'crumbgate' );
+		$login = __( 'Session, or 14 days with “Remember me”', 'crumbgate' );
 
 		$lib = array(
 			'wordpress'   => array(
@@ -55,10 +56,11 @@ class Crumbgate_Services {
 				'inline'   => array(),
 				'embed'    => array(),
 				'cookies'  => array(
-					array( 'wordpress_logged_in_*', $s, __( 'Keeps registered users logged in.', 'crumbgate' ) ),
-					array( 'wordpress_sec_*', $s, __( 'Secures the login session.', 'crumbgate' ) ),
+					array( 'wordpress_logged_in_*', $login, __( 'Keeps registered users logged in.', 'crumbgate' ) ),
+					array( 'wordpress_sec_*', $login, __( 'Secures the login session.', 'crumbgate' ) ),
 					array( 'wordpress_test_cookie', $s, __( 'Checks that the browser accepts cookies at login.', 'crumbgate' ) ),
 					array( 'wp-settings-*', $y, __( 'Stores dashboard preferences of logged-in users.', 'crumbgate' ) ),
+					array( 'wp-settings-time-*', $y, __( 'Stores dashboard preferences of logged-in users.', 'crumbgate' ) ),
 					array( 'comment_author_*', $y, __( 'Remembers name and email of comment authors, only if they ask for it.', 'crumbgate' ) ),
 				),
 			),
