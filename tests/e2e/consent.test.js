@@ -99,7 +99,7 @@ async function cookie( c ) {
 	await page.locator( '#crumbgate-root [data-act=customize]' ).click();
 	const dialog = page.locator( '#crumbgate-root .cg-prefs' );
 	await dialog.waitFor( { state: 'visible' } );
-	ok( await page.evaluate( () => document.querySelector( '#crumbgate-root' ).shadowRoot.activeElement.id === 'cg-ptitle' ), 'focus moves into the dialog' );
+	ok( await page.waitForFunction( () => document.querySelector( '#crumbgate-root' ).shadowRoot.activeElement?.id === 'cg-ptitle', null, { timeout: 3000 } ).then( () => true, () => false ), 'focus moves into the dialog' );
 	const unchecked = await page.locator( '#crumbgate-root .cg-switch[data-cat][aria-checked="false"]' ).count();
 	const all = await page.locator( '#crumbgate-root .cg-switch[data-cat]' ).count();
 	ok( all > 0 && unchecked === all, 'no category is pre-ticked (' + all + ')' );
